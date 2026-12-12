@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1d2433; }
+
+.app { display: flex; height: 100vh; }
+.sidebar { width: 360px; padding: 16px; overflow-y: auto; border-right: 1px solid #e3e6eb; }
+.map { flex: 1; height: 100%; }
+
+h1 { font-size: 20px; margin: 0 0 16px; }
+
+.trip-form { display: flex; flex-direction: column; gap: 10px; }
+.trip-form label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; flex: 1; }
+.trip-form input, .trip-form select { padding: 8px; border: 1px solid #c9ced6; border-radius: 6px; font-size: 14px; }
+.row { display: flex; gap: 10px; }
+button[type="submit"] { padding: 10px; border: 0; border-radius: 6px; background: #1f6feb; color: #fff; font-size: 15px; cursor: pointer; }
+button[type="submit"]:disabled { background: #8bb0ea; }
+
+.error { color: #b42318; }
+.warning { background: #fdecec; color: #b42318; padding: 10px; border-radius: 6px; font-weight: 600; }
+
+.route-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.route-card { text-align: left; padding: 10px; border: 1px solid #e3e6eb; border-left: 6px solid; border-radius: 6px; background: #fff; cursor: pointer; font: inherit; }
+.route-card.selected { background: #f1f6ff; border-color: #1f6feb; }
+.route-title { font-weight: 600; display: flex; justify-content: space-between; }
+.badge { background: #2e9e44; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 10px; }
+.route-stats { display: grid; grid-template-columns: 1fr 1fr; font-size: 12px; color: #5b6475; margin-top: 4px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
