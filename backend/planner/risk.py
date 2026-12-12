@@ -47,6 +47,28 @@ def load_level(mph, load_lb):
     return LOW
 
 
+def score(value, limits):
+    """0 to 4 with decimals: 1 is where Moderate starts, 4 is where No Travel starts."""
+    lower = 0
+    for level, limit in enumerate(limits):
+        if value < limit:
+            return level + (value - lower) / (limit - lower)
+        lower = limit
+    return len(limits)
+
+
+def weather_score(wind_mph, rain_in, snow_in):
+    # Yaseen : the heatmap needs smooth values, the risk levels alone would look blocky
+    if wind_mph is None or rain_in is None or snow_in is None:
+        return None
+    worst = max(
+        score(wind_mph, [25, 35, 45, 55]),
+        score(rain_in, [0.10, 0.25, 0.50, 1.00]),
+        score(snow_in, [0.5, 1.0, 2.0, 3.0]),
+    )
+    return round(worst, 2)
+
+
 def checkpoint_risk(wind_mph, rain_in, snow_in, load_lb):
     # Yaseen : missing weather is Unknown (None), not Low
     if wind_mph is None or rain_in is None or snow_in is None:

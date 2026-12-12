@@ -1,4 +1,4 @@
-from datetime import timezone
+from datetime import timedelta, timezone
 
 import requests
 from rest_framework import status
@@ -6,14 +6,16 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from .checkpoints import make_checkpoints
+from .grid import build_grid
 from .recommend import best_route_index, summarize_route
-from .risk import checkpoint_risk
-from .serializers import PlanRequestSerializer
+from .risk import checkpoint_risk, weather_score
+from .serializers import HeatmapRequestSerializer, PlanRequestSerializer
 from .services.geocode import geocode
 from .services.routes import get_routes
 from .services.weather import conditions_at, fetch_forecasts
 
 MAX_MAP_POINTS = 1000
+HEATMAP_HOURS = 48
 
 
 @api_view(["GET"])
@@ -59,6 +61,29 @@ def plan(request):
         "warning": warning,
         "routes": [route_json(route) for route in routes],
     })
+
+
+@api_view(["POST"])
+def heatmap(request):
+    serializer = HeatmapRequestSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    data = serializer.validated_data
+
+    grid = build_grid(data["points"])
+    start = data["departure"].astimezone(timezone.utc)
+    hours = [start + timedelta(hours=h) for h in range(HEATMAP_HOURS + 1)]
+    forecasts = fetch_forecasts([(cell["lat"], cell["lng"]) for cell in grid["cells"]], hours[0], hours[-1])
+
+    # Yaseen : all 49 hours go in one response, so moving the slider needs no new request
+    cells = [
+        {
+            "row": cell["row"],
+            "col": cell["col"],
+            "scores": [weather_score(*conditions_at(forecast, hour)) for hour in hours],
+        }
+        for cell, forecast in zip(grid["cells"], forecasts)
+    ]
+    return Response({**grid, "start": start.isoformat(), "cells": cells})
 
 
 def add_weather_and_risk(routes, load_weight):

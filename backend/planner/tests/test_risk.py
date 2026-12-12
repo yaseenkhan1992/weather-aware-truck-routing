@@ -2,7 +2,7 @@ from unittest import TestCase
 
 from planner.risk import (
     HIGH, LOW, MODERATE, NO_TRAVEL, SEVERE,
-    checkpoint_risk, rain_level, snow_level, wind_level,
+    checkpoint_risk, rain_level, snow_level, weather_score, wind_level,
 )
 
 
@@ -47,3 +47,15 @@ class CheckpointTests(TestCase):
 
     def test_missing_weather_is_unknown(self):
         self.assertIsNone(checkpoint_risk(None, 0, 0, 20000))
+
+
+class WeatherScoreTests(TestCase):
+    def test_score_matches_the_level_limits(self):
+        self.assertEqual(weather_score(0, 0, 0), 0)
+        self.assertEqual(weather_score(25, 0, 0), 1)
+        self.assertEqual(weather_score(30, 0, 0), 1.5)
+        self.assertEqual(weather_score(0, 0, 2.5), 3.5)
+        self.assertEqual(weather_score(80, 0, 0), 4)
+
+    def test_missing_weather_has_no_score(self):
+        self.assertIsNone(weather_score(10, None, 0))

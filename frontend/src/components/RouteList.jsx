@@ -1,11 +1,15 @@
 import { ROUTE_COLORS } from "../risk";
 
 export default function RouteList({ plan, selected, onSelect }) {
+  const best = plan.recommended_index;
+  const order = [best, ...plan.routes.map((_, index) => index).filter((index) => index !== best)];
+
   return (
     <div className="route-list">
       {plan.warning && <p className="warning">{plan.warning}</p>}
 
-      {plan.routes.map((route, index) => {
+      {order.map((index) => {
+        const route = plan.routes[index];
         const { summary } = route;
         return (
           <button
@@ -16,7 +20,7 @@ export default function RouteList({ plan, selected, onSelect }) {
           >
             <div className="route-title">
               Route {index + 1}
-              {index === plan.recommended_index && <span className="badge">Recommended</span>}
+              {index === best && <span className="badge">Recommended</span>}
             </div>
             <div>
               {route.distance_miles} mi · {route.duration_hours} h

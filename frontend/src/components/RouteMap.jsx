@@ -1,12 +1,17 @@
 import { useEffect } from "react";
 import { CircleMarker, MapContainer, Polyline, Popup, TileLayer, useMap } from "react-leaflet";
 import { ROUTE_COLORS, riskInfo } from "../risk";
+import Heatmap from "./Heatmap";
 
 function FitToRoutes({ plan }) {
   const map = useMap();
   useEffect(() => {
     if (plan) {
-      map.fitBounds(plan.routes.flatMap((route) => route.coordinates), { padding: [30, 30] });
+      // Yaseen : extra space at the bottom so the forecast slider does not cover the route
+      map.fitBounds(plan.routes.flatMap((route) => route.coordinates), {
+        paddingTopLeft: [30, 30],
+        paddingBottomRight: [30, 110],
+      });
     }
   }, [plan, map]);
   return null;
@@ -24,6 +29,7 @@ export default function RouteMap({ plan, selected }) {
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       <FitToRoutes plan={plan} />
+      {plan && <Heatmap plan={plan} />}
 
       {plan?.routes.map((route, index) => (
         <Polyline
@@ -41,7 +47,7 @@ export default function RouteMap({ plan, selected }) {
         const risk = riskInfo(checkpoint.risk);
         return (
           <CircleMarker
-            key={index}
+            key={`${selected}-${index}`}
             center={[checkpoint.lat, checkpoint.lng]}
             radius={6}
             pathOptions={{ color: "#fff", weight: 1, fillColor: risk.color, fillOpacity: 1 }}

@@ -14,6 +14,7 @@ export default function App() {
   async function handlePlan(trip) {
     setLoading(true);
     setError("");
+    setPlan(null);
     try {
       const result = await fetchPlan(trip);
       setPlan(result);
