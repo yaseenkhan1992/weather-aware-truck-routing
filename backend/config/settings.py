@@ -7,15 +7,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-secret-key")
-DEBUG = os.getenv("DJANGO_DEBUG", "True") == "True"
+DEBUG = os.getenv("DJANGO_DEBUG", "False") == "True"
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
 ORS_API_KEY = os.getenv("ORS_API_KEY", "")
 
 # Yaseen : no database, so only the apps the API needs
 INSTALLED_APPS = [
-    "django.contrib.contenttypes",
-    "django.contrib.staticfiles",
     "corsheaders",
     "rest_framework",
     "planner",
@@ -50,4 +48,3 @@ REST_FRAMEWORK = {
 
 TIME_ZONE = "UTC"
 USE_TZ = True
-STATIC_URL = "static/"

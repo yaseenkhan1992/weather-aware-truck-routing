@@ -1,40 +1,28 @@
 LOW, MODERATE, HIGH, SEVERE, NO_TRAVEL = 0, 1, 2, 3, 4
 
+# Yaseen : where Moderate, High, Severe and No Travel start
+WIND_LIMITS = [25, 35, 45, 55]
+RAIN_LIMITS = [0.10, 0.25, 0.50, 1.00]
+SNOW_LIMITS = [0.5, 1.0, 2.0, 3.0]
+
 
 def wind_level(mph):
-    if mph >= 55:
+    return sum(mph >= limit for limit in WIND_LIMITS)
+
+
+def precipitation_level(inches_per_hour, limits):
+    # Yaseen : for rain and snow, exactly the last limit is still Severe
+    if inches_per_hour > limits[-1]:
         return NO_TRAVEL
-    if mph >= 45:
-        return SEVERE
-    if mph >= 35:
-        return HIGH
-    if mph >= 25:
-        return MODERATE
-    return LOW
+    return sum(inches_per_hour >= limit for limit in limits[:-1])
 
 
 def rain_level(inches_per_hour):
-    if inches_per_hour > 1.00:
-        return NO_TRAVEL
-    if inches_per_hour >= 0.50:
-        return SEVERE
-    if inches_per_hour >= 0.25:
-        return HIGH
-    if inches_per_hour >= 0.10:
-        return MODERATE
-    return LOW
+    return precipitation_level(inches_per_hour, RAIN_LIMITS)
 
 
 def snow_level(inches_per_hour):
-    if inches_per_hour > 3.0:
-        return NO_TRAVEL
-    if inches_per_hour >= 2.0:
-        return SEVERE
-    if inches_per_hour >= 1.0:
-        return HIGH
-    if inches_per_hour >= 0.5:
-        return MODERATE
-    return LOW
+    return precipitation_level(inches_per_hour, SNOW_LIMITS)
 
 
 def load_level(mph, load_lb):
@@ -62,9 +50,9 @@ def weather_score(wind_mph, rain_in, snow_in):
     if wind_mph is None or rain_in is None or snow_in is None:
         return None
     worst = max(
-        score(wind_mph, [25, 35, 45, 55]),
-        score(rain_in, [0.10, 0.25, 0.50, 1.00]),
-        score(snow_in, [0.5, 1.0, 2.0, 3.0]),
+        score(wind_mph, WIND_LIMITS),
+        score(rain_in, RAIN_LIMITS),
+        score(snow_in, SNOW_LIMITS),
     )
     return round(worst, 2)
 
