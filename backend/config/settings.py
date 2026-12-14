@@ -14,7 +14,7 @@ ALLOWED_HOSTS = os.getenv(
     "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,weather-aware-truck-routing-api-mauve.vercel.app"
 ).split(",")
 
-ORS_API_KEY = os.getenv("ORS_API_KEY", "")
+ORS_API_KEY = os.getenv("ORS_API_KEY", "").strip()
 
 # Yaseen : no database, so only the apps the API needs
 INSTALLED_APPS = [

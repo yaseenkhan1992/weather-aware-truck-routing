@@ -40,8 +40,9 @@ def plan(request):
     except ValueError as error:
         return Response({"error": str(error)}, status=status.HTTP_400_BAD_REQUEST)
     except requests.RequestException as error:
-        # Yaseen : log only the status, the full error text contains the API key
-        logger.error("Routing failed: %s %s", type(error).__name__, getattr(error.response, "status_code", ""))
+        # Yaseen : do not log the error itself, its URL contains the API key
+        answer = error.response.text[:200] if error.response is not None else "no answer"
+        logger.error("Routing failed: %s %s", type(error).__name__, answer)
         return Response({"error": "Routing service is not reachable, try again"}, status=status.HTTP_502_BAD_GATEWAY)
 
     for route in routes:
