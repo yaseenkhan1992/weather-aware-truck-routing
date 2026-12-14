@@ -2,6 +2,8 @@
 
 A web app that helps a truck driver pick the safest route. Enter the origin, destination, departure time and load weight. The app finds 3 truck routes, checks the weather at each point for the time the truck will be there, and recommends the best route.
 
+Live app: https://weather-aware-truck-routing-indol.vercel.app
+
 ## Features
 
 - 3 truck route options on a map
@@ -16,6 +18,7 @@ A web app that helps a truck driver pick the safest route. Enter the origin, des
 - Frontend: React, Vite, React Leaflet
 - Routing and geocoding: OpenRouteService (`driving-hgv` profile)
 - Weather: Open-Meteo
+- Hosting: Vercel, one project for `frontend` and one for `backend`
 
 ## Run it locally
 

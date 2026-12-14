@@ -10,7 +10,9 @@ load_dotenv(BASE_DIR / ".env")
 # Yaseen : no login or sessions here, so a new random key on each start is safe
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or get_random_secret_key()
 DEBUG = os.getenv("DJANGO_DEBUG", "False") == "True"
-ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+ALLOWED_HOSTS = os.getenv(
+    "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,weather-aware-truck-routing-api-mauve.vercel.app"
+).split(",")
 
 ORS_API_KEY = os.getenv("ORS_API_KEY", "")
 
@@ -39,7 +41,9 @@ CACHES = {
     }
 }
 
-CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:5173").split(",")
+CORS_ALLOWED_ORIGINS = os.getenv(
+    "CORS_ALLOWED_ORIGINS", "http://localhost:5173,https://weather-aware-truck-routing-indol.vercel.app"
+).split(",")
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],
