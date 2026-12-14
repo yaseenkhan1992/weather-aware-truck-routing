@@ -1,3 +1,4 @@
+import logging
 from datetime import timedelta, timezone
 
 import requests
@@ -13,6 +14,8 @@ from .serializers import HeatmapRequestSerializer, PlanRequestSerializer
 from .services.geocode import geocode
 from .services.routes import get_routes
 from .services.weather import conditions_at, fetch_forecasts
+
+logger = logging.getLogger(__name__)
 
 MAX_MAP_POINTS = 1000
 HEATMAP_HOURS = 48
@@ -36,7 +39,9 @@ def plan(request):
         routes = get_routes(origin, destination)
     except ValueError as error:
         return Response({"error": str(error)}, status=status.HTTP_400_BAD_REQUEST)
-    except requests.RequestException:
+    except requests.RequestException as error:
+        # Yaseen : log only the status, the full error text contains the API key
+        logger.error("Routing failed: %s %s", type(error).__name__, getattr(error.response, "status_code", ""))
         return Response({"error": "Routing service is not reachable, try again"}, status=status.HTTP_502_BAD_GATEWAY)
 
     for route in routes:
